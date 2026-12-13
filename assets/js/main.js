@@ -246,3 +246,12 @@ document.querySelectorAll(".yt[data-yt]").forEach(function (b) {
   window.addEventListener("resize", drift);
   drift();
 })();
+
+// Header: becomes a slim frosted bar once you scroll
+(function () {
+  var h = document.querySelector(".site-header");
+  if (!h) return;
+  function check() { h.classList.toggle("is-scrolled", window.scrollY > 40); }
+  window.addEventListener("scroll", check, { passive: true });
+  check();
+})();
