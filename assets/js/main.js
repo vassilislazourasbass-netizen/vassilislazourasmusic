@@ -122,13 +122,7 @@
     { name: "Teal & Mustard", bg: "#0d2b2e", surface: "#13393d", heading: "#ffd166", link: "#9fe7e0", accent: "#ffd166", band: "#ef476f", bandText: "#ffffff" },
     { name: "Midnight & Neon", bg: "#0b0d21", surface: "#14173a", heading: "#00e5ff", link: "#ff4fd8", accent: "#ff4fd8", band: "#00e5ff", bandText: "#0b0d21" },
     { name: "Sunset", bg: "#1f1023", surface: "#2c1631", heading: "#ffb347", link: "#ff6f91", accent: "#ff6f91", band: "#ffb347", bandText: "#1f1023" },
-    { name: "Ocean", bg: "#08263a", surface: "#0e3550", heading: "#7ee8fa", link: "#ffd6a5", accent: "#7ee8fa", band: "#ffd6a5", bandText: "#08263a" },
-    { name: "Cream & Olive", light: true, bg: "#f5f1e8", surface: "#ffffff", text: "#1d1d1b", muted: "#5d5a52", soft: "#3a3833", heading: "#5e6638", link: "#7a5c2e", accent: "#5e6638", onAccent: "#ffffff", band: "#5e6638", bandText: "#ffffff", nav: "#c3cb98" },
-    { name: "Paper & Ink", light: true, bg: "#fafafa", surface: "#ffffff", text: "#111827", muted: "#4b5563", soft: "#1f2937", heading: "#1e3a8a", link: "#b91c1c", accent: "#1e3a8a", onAccent: "#ffffff", band: "#1e3a8a", bandText: "#ffffff", nav: "#93c5fd" },
-    { name: "Peach & Teal", light: true, bg: "#fdf0e8", surface: "#fff8f3", text: "#2b1d16", muted: "#6b5348", soft: "#3d2a21", heading: "#c2410c", link: "#0f766e", accent: "#c2410c", onAccent: "#ffffff", band: "#0f766e", bandText: "#ffffff", nav: "#fdba74" },
-    { name: "Mint & Plum", light: true, bg: "#eef7f2", surface: "#ffffff", text: "#1b2421", muted: "#4a5a54", soft: "#26332e", heading: "#6b21a8", link: "#047857", accent: "#6b21a8", onAccent: "#ffffff", band: "#6b21a8", bandText: "#ffffff", nav: "#d8b4fe" },
-    { name: "Sand & Terracotta", light: true, bg: "#f3ece2", surface: "#fbf7f1", text: "#2a2420", muted: "#6b5f55", soft: "#3b332d", heading: "#b4532a", link: "#2f5d62", accent: "#b4532a", onAccent: "#ffffff", band: "#2f5d62", bandText: "#ffffff", nav: "#f4a582" },
-    { name: "Lavender & Rose", light: true, bg: "#f3f0fa", surface: "#ffffff", text: "#1f1b2e", muted: "#5b5570", soft: "#2d2840", heading: "#5b3cc4", link: "#c2185b", accent: "#5b3cc4", onAccent: "#ffffff", band: "#c2185b", bandText: "#ffffff", nav: "#c4b5fd" }
+    { name: "Ocean", bg: "#08263a", surface: "#0e3550", heading: "#7ee8fa", link: "#ffd6a5", accent: "#7ee8fa", band: "#ffd6a5", bandText: "#08263a" }
   ];
   var q = new URLSearchParams(location.search).get("palette");
   try { if (q !== null) localStorage.removeItem("vlPaletteHidden"); } catch (e) {}
