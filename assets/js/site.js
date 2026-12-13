@@ -184,3 +184,12 @@ document.querySelectorAll(".slide-prev, .slide-next").forEach(function (b) {
   prev.addEventListener("click", function () { s.scrollBy({ left: -702, behavior: "smooth" }); });
   s.addEventListener("scroll", function () { prev.style.display = s.scrollLeft > 10 ? "" : "none"; next.style.display = s.scrollLeft + s.clientWidth < s.scrollWidth - 10 ? "" : "none"; });
 })();
+
+// Media page: the gallery grows with the window, so the footer follows it
+(function () {
+  var g = document.querySelector(".d .gal-d");
+  if (!g) return;
+  var d = g.closest(".d");
+  function set() { d.style.setProperty("--gb", (g.offsetTop + g.offsetHeight) + "px"); }
+  set(); window.addEventListener("resize", set); window.addEventListener("load", set);
+})();
