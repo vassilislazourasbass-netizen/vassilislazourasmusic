@@ -113,21 +113,21 @@
   // bg = page, surface = cards, heading = section titles, link = links/labels, accent = buttons,
   // band = quote band, nav = current page in the top menu. Light palettes also set text colours.
   var P = [
-    { name: "Current — Olive", reset: true, swatch: ["#121212", "#9aa36c", "#c3cb98"] },
-    { name: "Charcoal & Cream", bg: "#0f0e0b", surface: "#23211a", text: "#f1eedf", muted: "#aaa592", soft: "#d9d5c4", heading: "#f1eedf", link: "#a59d82", accent: "#7a735a", onAccent: "#ffffff", band: "#3a372b", bandText: "#f1eedf", bandAccent: "#b8b096", swatch: ["#0f0e0b", "#23211a", "#3a372b", "#7a735a", "#f1eedf"] },
-    { name: "Salt & Coffee", bg: "#22231a", surface: "#2e2f23", text: "#f1ebe4", muted: "#aca794", soft: "#d8d2c8", heading: "#f1ebe4", link: "#a29d86", accent: "#734e30", onAccent: "#f1ebe4", band: "#464831", bandText: "#f1ebe4", bandAccent: "#c9c4ae", swatch: ["#22231a", "#2e2f23", "#464831", "#87826e", "#734e30", "#f1ebe4"] },
-    { name: "Tangerine", bg: "#292c33", surface: "#313e35", heading: "#fe9b33", link: "#e86726", accent: "#e86726", onAccent: "#1a1c20", band: "#b14b34", bandText: "#ffffff", bandAccent: "#ffd9b0", swatch: ["#292c33", "#313e35", "#b14b34", "#e86726", "#fe9b33"] },
-    { name: "Sunburst Bass", bg: "#0a0a0a", surface: "#1c2428", heading: "#e8a04a", link: "#cee0f0", accent: "#e37300", onAccent: "#0a0a0a", band: "#5d2202", bandText: "#f3e6d6", bandAccent: "#e8a04a", swatch: ["#0a0a0a", "#28363c", "#5d2202", "#a05f23", "#e37300", "#cee0f0"] },
-    { name: "Moss & Stone", bg: "#0a0a0a", surface: "#161616", heading: "#a9b77e", link: "#c4bfb2", accent: "#8a9a58", onAccent: "#0a0a0a", band: "#3b4430", bandText: "#ece7da", bandAccent: "#a9b77e" },
-    { name: "Sage & Linen", bg: "#0a0a0a", surface: "#161616", heading: "#b7c4a8", link: "#e6dfd0", accent: "#9caf88", band: "#e6dfd0", bandText: "#0a0a0a" },
-    { name: "Forest & Cream", bg: "#0a0a0a", surface: "#161616", heading: "#d9d0b8", link: "#9cb898", accent: "#5f7f5a", onAccent: "#ffffff", band: "#2f4030", bandText: "#efe8d6", bandAccent: "#c9d6b0" },
-    { name: "Slate & Bone", bg: "#0a0a0a", surface: "#161616", heading: "#c9c3b6", link: "#9aa5ad", accent: "#8a98a2", onAccent: "#0a0a0a", band: "#2c3338", bandText: "#e9e4d8", bandAccent: "#c9c3b6" },
-    { name: "Coffee & Cream", bg: "#0a0a0a", surface: "#161616", heading: "#d8c6ad", link: "#b09e88", accent: "#8a6a4f", onAccent: "#ffffff", band: "#3a2c22", bandText: "#efe3d1", bandAccent: "#d8c6ad" },
-    { name: "Lichen", bg: "#0a0a0a", surface: "#161616", heading: "#c8c58f", link: "#aeac94", accent: "#b3b06b", band: "#4a4a33", bandText: "#f1eedf", bandAccent: "#c8c58f" },
-    { name: "Pine & Smoke", bg: "#0a0a0a", surface: "#161616", heading: "#9fbfae", link: "#b6b8b2", accent: "#4f7a68", onAccent: "#ffffff", band: "#b6b8b2", bandText: "#0a0a0a" },
-    { name: "Driftwood", bg: "#0a0a0a", surface: "#161616", heading: "#cbbfa8", link: "#a39b8f", accent: "#a89a80", band: "#57503f", bandText: "#f2ece0", bandAccent: "#cbbfa8" },
-    { name: "Olive & Charcoal", bg: "#0a0a0a", surface: "#161616", heading: "#b5b07a", link: "#a39f94", accent: "#8c8650", onAccent: "#0a0a0a", band: "#2a2925", bandText: "#ece6d5", bandAccent: "#b5b07a" },
-    { name: "Juniper & Sand", bg: "#0a0a0a", surface: "#161616", heading: "#8fb3a8", link: "#d8ccb4", accent: "#6e9488", onAccent: "#0a0a0a", band: "#d8ccb4", bandText: "#0a0a0a" }
+    { name: "Current — Olive", reset: true, swatch: ["#121212", "#595c47", "#9fa67d"] },
+    { name: "Charcoal & Cream", bg: "#0f0e0b", surface: "#191813", text: "#f1eedf", muted: "#aaa592", soft: "#d9d5c4", heading: "#ccc7b0", link: "#868271", accent: "#59554b", onAccent: "#f2efe8", band: "#37352e", bandText: "#f1eedf", bandAccent: "#ccc7b0", swatch: ["#0f0e0b", "#191813", "#37352e", "#59554b", "#ccc7b0"] },
+    { name: "Salt & Coffee", bg: "#22231a", surface: "#2c2d22", text: "#f1ebe4", muted: "#aca794", soft: "#d8d2c8", heading: "#cbc2b6", link: "#949183", accent: "#64503f", onAccent: "#f2efe8", band: "#38382e", bandText: "#f1ebe4", bandAccent: "#cbc2b6", swatch: ["#22231a", "#2c2d22", "#38382e", "#64503f", "#cbc2b6"] },
+    { name: "Tangerine", bg: "#292c33", surface: "#303d34", heading: "#cc9152", link: "#bc7552", accent: "#76452e", onAccent: "#f2efe8", band: "#422924", bandText: "#ffffff", bandAccent: "#cc9152", swatch: ["#292c33", "#303d34", "#422924", "#76452e", "#cc9152"] },
+    { name: "Sunburst Bass", bg: "#0a0a0a", surface: "#14191c", heading: "#b28249", link: "#a3b9cb", accent: "#7f5225", onAccent: "#f2efe8", band: "#492816", bandText: "#f3e6d6", bandAccent: "#b28249", swatch: ["#0a0a0a", "#14191c", "#492816", "#7f5225", "#b28249"] },
+    { name: "Moss & Stone", bg: "#0a0a0a", surface: "#131313", heading: "#88926b", link: "#a19c92", accent: "#585e45", onAccent: "#f2efe8", band: "#34382e", bandText: "#ece7da", bandAccent: "#88926b", swatch: ["#0a0a0a", "#131313", "#34382e", "#585e45", "#88926b"] },
+    { name: "Sage & Linen", bg: "#0a0a0a", surface: "#131313", heading: "#97a18a", link: "#c0b8a7", accent: "#525a49", onAccent: "#f2efe8", band: "#3b362b", bandText: "#efe9df", bandAccent: "#97a18a", swatch: ["#0a0a0a", "#131313", "#3b362b", "#525a49", "#97a18a"] },
+    { name: "Forest & Cream", bg: "#0a0a0a", surface: "#131313", heading: "#b4ac95", link: "#80967e", accent: "#4c594a", onAccent: "#f2efe8", band: "#2f372f", bandText: "#efe8d6", bandAccent: "#b4ac95", swatch: ["#0a0a0a", "#131313", "#2f372f", "#4c594a", "#b4ac95"] },
+    { name: "Slate & Bone", bg: "#0a0a0a", surface: "#131313", heading: "#a69f95", link: "#7f878d", accent: "#4c5257", onAccent: "#f2efe8", band: "#2f3335", bandText: "#e9e4d8", bandAccent: "#a69f95", swatch: ["#0a0a0a", "#131313", "#2f3335", "#4c5257", "#a69f95"] },
+    { name: "Coffee & Cream", bg: "#0a0a0a", surface: "#131313", heading: "#b2a28d", link: "#8e8172", accent: "#5e5045", onAccent: "#f2efe8", band: "#352d27", bandText: "#efe3d1", bandAccent: "#b2a28d", swatch: ["#0a0a0a", "#131313", "#352d27", "#5e5045", "#b2a28d"] },
+    { name: "Lichen", bg: "#0a0a0a", surface: "#131313", heading: "#a2a077", link: "#8d8c7b", accent: "#605f43", onAccent: "#f2efe8", band: "#38382e", bandText: "#f1eedf", bandAccent: "#a2a077", swatch: ["#0a0a0a", "#131313", "#38382e", "#605f43", "#a2a077"] },
+    { name: "Pine & Smoke", bg: "#0a0a0a", surface: "#131313", heading: "#839c8e", link: "#969792", accent: "#485b53", onAccent: "#f2efe8", band: "#343432", bandText: "#efe9df", bandAccent: "#839c8e", swatch: ["#0a0a0a", "#131313", "#343432", "#485b53", "#839c8e"] },
+    { name: "Driftwood", bg: "#0a0a0a", surface: "#131313", heading: "#a69d8a", link: "#86817a", accent: "#5a5449", onAccent: "#f2efe8", band: "#38352e", bandText: "#f2ece0", bandAccent: "#a69d8a", swatch: ["#0a0a0a", "#131313", "#38352e", "#5a5449", "#a69d8a"] },
+    { name: "Olive & Charcoal", bg: "#0a0a0a", surface: "#131313", heading: "#908c68", link: "#85817a", accent: "#5d5b46", onAccent: "#f2efe8", band: "#292826", bandText: "#ece6d5", bandAccent: "#908c68", swatch: ["#0a0a0a", "#131313", "#292826", "#5d5b46", "#908c68"] },
+    { name: "Juniper & Sand", bg: "#0a0a0a", surface: "#131313", heading: "#779189", link: "#b3a792", accent: "#4b5854", onAccent: "#f2efe8", band: "#3c362a", bandText: "#efe9df", bandAccent: "#779189", swatch: ["#0a0a0a", "#131313", "#3c362a", "#4b5854", "#779189"] }
   ];
   try { localStorage.removeItem("vlPaletteHidden"); } catch (e) {} // clear the old "hidden" setting
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -149,7 +149,7 @@
       "--surface": p.surface, "--surface-2": shift(p.surface, 0.04, d),
       "--line": shift(p.bg, d ? 0.08 : 0.07, d), "--line-2": shift(p.bg, d ? 0.11 : 0.09, d), "--line-3": shift(p.bg, d ? 0.18 : 0.13, d),
       "--text": p.text || "#f2f2f2", "--muted": p.muted || "#b0b0b0", "--soft": p.soft || "#dcdcdc",
-      "--accent": p.accent, "--accent-light": p.link, "--on-accent": p.onAccent || p.bg,
+      "--accent": p.accent, "--accent-hover": shift(p.accent, 0.08, d), "--accent-light": p.link, "--on-accent": p.onAccent || p.bg,
       "--heading": p.heading, "--nav-current": p.nav || p.heading,
       "--band": p.band, "--band-text": p.bandText, "--band-accent": p.bandAccent || p.bandText,
       "--logo-filter": d ? "invert(1)" : "none"
