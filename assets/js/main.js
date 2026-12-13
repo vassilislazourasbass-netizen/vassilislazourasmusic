@@ -56,12 +56,15 @@
         if (audio.paused) { audio.play(); setState(btn, true); } else { audio.pause(); setState(btn, false); }
         return;
       }
-      if (current) setState(current, false);
+      if (current) { setState(current, false); current.style.removeProperty("--p"); }
       current = btn;
       audio.src = btn.dataset.src;
       audio.play();
       setState(btn, true);
     });
+  });
+  audio.addEventListener("timeupdate", function () {
+    if (current && audio.duration) current.style.setProperty("--p", (audio.currentTime / audio.duration).toFixed(4));
   });
   audio.addEventListener("ended", function () {
     if (!current) return;
@@ -113,21 +116,21 @@
   // bg = page, surface = cards, heading = section titles, link = links/labels, accent = buttons,
   // band = quote band, nav = current page in the top menu. Light palettes also set text colours.
   var P = [
-    { name: "Current — Olive", reset: true, swatch: ["#0a0a0a", "#595c47", "#9fa67d"] },
-    { name: "Charcoal & Cream", bg: "#0a0a0a", surface: "#191813", text: "#f1eedf", muted: "#aaa592", soft: "#d9d5c4", heading: "#ccc7b0", link: "#868271", accent: "#59554b", onAccent: "#f2efe8", band: "#37352e", bandText: "#f1eedf", bandAccent: "#ccc7b0", swatch: ["#0a0a0a", "#191813", "#37352e", "#59554b", "#ccc7b0"] },
-    { name: "Salt & Coffee", bg: "#0a0a0a", surface: "#2c2d22", text: "#f1ebe4", muted: "#aca794", soft: "#d8d2c8", heading: "#cbc2b6", link: "#949183", accent: "#64503f", onAccent: "#f2efe8", band: "#38382e", bandText: "#f1ebe4", bandAccent: "#cbc2b6", swatch: ["#0a0a0a", "#2c2d22", "#38382e", "#64503f", "#cbc2b6"] },
-    { name: "Tangerine", bg: "#0a0a0a", surface: "#303d34", heading: "#cc9152", link: "#bc7552", accent: "#76452e", onAccent: "#f2efe8", band: "#422924", bandText: "#ffffff", bandAccent: "#cc9152", swatch: ["#0a0a0a", "#303d34", "#422924", "#76452e", "#cc9152"] },
-    { name: "Sunburst Bass", bg: "#0a0a0a", surface: "#14191c", heading: "#b28249", link: "#a3b9cb", accent: "#7f5225", onAccent: "#f2efe8", band: "#492816", bandText: "#f3e6d6", bandAccent: "#b28249", swatch: ["#0a0a0a", "#14191c", "#492816", "#7f5225", "#b28249"] },
-    { name: "Moss & Stone", bg: "#0a0a0a", surface: "#131313", heading: "#88926b", link: "#a19c92", accent: "#585e45", onAccent: "#f2efe8", band: "#34382e", bandText: "#ece7da", bandAccent: "#88926b", swatch: ["#0a0a0a", "#131313", "#34382e", "#585e45", "#88926b"] },
-    { name: "Sage & Linen", bg: "#0a0a0a", surface: "#131313", heading: "#97a18a", link: "#c0b8a7", accent: "#525a49", onAccent: "#f2efe8", band: "#3b362b", bandText: "#efe9df", bandAccent: "#97a18a", swatch: ["#0a0a0a", "#131313", "#3b362b", "#525a49", "#97a18a"] },
-    { name: "Forest & Cream", bg: "#0a0a0a", surface: "#131313", heading: "#b4ac95", link: "#80967e", accent: "#4c594a", onAccent: "#f2efe8", band: "#2f372f", bandText: "#efe8d6", bandAccent: "#b4ac95", swatch: ["#0a0a0a", "#131313", "#2f372f", "#4c594a", "#b4ac95"] },
-    { name: "Slate & Bone", bg: "#0a0a0a", surface: "#131313", heading: "#a69f95", link: "#7f878d", accent: "#4c5257", onAccent: "#f2efe8", band: "#2f3335", bandText: "#e9e4d8", bandAccent: "#a69f95", swatch: ["#0a0a0a", "#131313", "#2f3335", "#4c5257", "#a69f95"] },
-    { name: "Coffee & Cream", bg: "#0a0a0a", surface: "#131313", heading: "#b2a28d", link: "#8e8172", accent: "#5e5045", onAccent: "#f2efe8", band: "#352d27", bandText: "#efe3d1", bandAccent: "#b2a28d", swatch: ["#0a0a0a", "#131313", "#352d27", "#5e5045", "#b2a28d"] },
-    { name: "Lichen", bg: "#0a0a0a", surface: "#131313", heading: "#a2a077", link: "#8d8c7b", accent: "#605f43", onAccent: "#f2efe8", band: "#38382e", bandText: "#f1eedf", bandAccent: "#a2a077", swatch: ["#0a0a0a", "#131313", "#38382e", "#605f43", "#a2a077"] },
-    { name: "Pine & Smoke", bg: "#0a0a0a", surface: "#131313", heading: "#839c8e", link: "#969792", accent: "#485b53", onAccent: "#f2efe8", band: "#343432", bandText: "#efe9df", bandAccent: "#839c8e", swatch: ["#0a0a0a", "#131313", "#343432", "#485b53", "#839c8e"] },
-    { name: "Driftwood", bg: "#0a0a0a", surface: "#131313", heading: "#a69d8a", link: "#86817a", accent: "#5a5449", onAccent: "#f2efe8", band: "#38352e", bandText: "#f2ece0", bandAccent: "#a69d8a", swatch: ["#0a0a0a", "#131313", "#38352e", "#5a5449", "#a69d8a"] },
-    { name: "Olive & Charcoal", bg: "#0a0a0a", surface: "#131313", heading: "#908c68", link: "#85817a", accent: "#5d5b46", onAccent: "#f2efe8", band: "#292826", bandText: "#ece6d5", bandAccent: "#908c68", swatch: ["#0a0a0a", "#131313", "#292826", "#5d5b46", "#908c68"] },
-    { name: "Juniper & Sand", bg: "#0a0a0a", surface: "#131313", heading: "#779189", link: "#b3a792", accent: "#4b5854", onAccent: "#f2efe8", band: "#3c362a", bandText: "#efe9df", bandAccent: "#779189", swatch: ["#0a0a0a", "#131313", "#3c362a", "#4b5854", "#779189"] }
+    { name: "Current — Olive", reset: true, swatch: ["#0a0a0a", "#696e49", "#a7b271"] },
+    { name: "Charcoal & Cream", bg: "#0a0a0a", surface: "#191813", text: "#f1eedf", muted: "#aaa592", soft: "#d9d5c4", heading: "#d4cca8", link: "#8c866b", accent: "#6e6754", onAccent: "#f2efe8", band: "#464334", bandText: "#f1eedf", bandAccent: "#d4cca8", swatch: ["#0a0a0a", "#191813", "#464334", "#6e6754", "#d4cca8"] },
+    { name: "Salt & Coffee", bg: "#0a0a0a", surface: "#2c2d22", text: "#f1ebe4", muted: "#aca794", soft: "#d8d2c8", heading: "#d1c3b0", link: "#99947e", accent: "#845e3e", onAccent: "#f2efe8", band: "#474734", bandText: "#f1ebe4", bandAccent: "#d1c3b0", swatch: ["#0a0a0a", "#2c2d22", "#474734", "#845e3e", "#d1c3b0"] },
+    { name: "Tangerine", bg: "#0a0a0a", surface: "#303d34", heading: "#f1922d", link: "#dc6a32", accent: "#a5481c", onAccent: "#f2efe8", band: "#5a2a20", bandText: "#ffffff", bandAccent: "#f1922d", swatch: ["#0a0a0a", "#303d34", "#5a2a20", "#a5481c", "#f1922d"] },
+    { name: "Sunburst Bass", bg: "#0a0a0a", surface: "#14191c", heading: "#d28529", link: "#97bad7", accent: "#a3570b", onAccent: "#f2efe8", band: "#712e09", bandText: "#f3e6d6", bandAccent: "#d28529", swatch: ["#0a0a0a", "#14191c", "#712e09", "#a3570b", "#d28529"] },
+    { name: "Moss & Stone", bg: "#0a0a0a", surface: "#131313", heading: "#8e9e5f", link: "#a59e8e", accent: "#657043", onAccent: "#f2efe8", band: "#404734", bandText: "#ece7da", bandAccent: "#8e9e5f", swatch: ["#0a0a0a", "#131313", "#404734", "#657043", "#8e9e5f"] },
+    { name: "Sage & Linen", bg: "#0a0a0a", surface: "#131313", heading: "#98a883", link: "#c8bb9f", accent: "#5f6e4f", onAccent: "#f2efe8", band: "#4d432e", bandText: "#efe9df", bandAccent: "#98a883", swatch: ["#0a0a0a", "#131313", "#4d432e", "#5f6e4f", "#98a883"] },
+    { name: "Forest & Cream", bg: "#0a0a0a", surface: "#131313", heading: "#bdb08c", link: "#7a9d77", accent: "#576f53", onAccent: "#f2efe8", band: "#364436", bandText: "#efe8d6", bandAccent: "#bdb08c", swatch: ["#0a0a0a", "#131313", "#364436", "#576f53", "#bdb08c"] },
+    { name: "Slate & Bone", bg: "#0a0a0a", surface: "#131313", heading: "#aba090", link: "#7b8891", accent: "#57616b", onAccent: "#f2efe8", band: "#374043", bandText: "#e9e4d8", bandAccent: "#aba090", swatch: ["#0a0a0a", "#131313", "#374043", "#57616b", "#aba090"] },
+    { name: "Coffee & Cream", bg: "#0a0a0a", surface: "#131313", heading: "#bda382", link: "#96826a", accent: "#795e49", onAccent: "#f2efe8", band: "#4c3b2f", bandText: "#efe3d1", bandAccent: "#bda382", swatch: ["#0a0a0a", "#131313", "#4c3b2f", "#795e49", "#bda382"] },
+    { name: "Lichen", bg: "#0a0a0a", surface: "#131313", heading: "#afac6a", link: "#929176", accent: "#6c6a3c", onAccent: "#f2efe8", band: "#474734", bandText: "#f1eedf", bandAccent: "#afac6a", swatch: ["#0a0a0a", "#131313", "#474734", "#6c6a3c", "#afac6a"] },
+    { name: "Pine & Smoke", bg: "#0a0a0a", surface: "#131313", heading: "#7ba48d", link: "#979890", accent: "#4e7364", onAccent: "#f2efe8", band: "#40403b", bandText: "#efe9df", bandAccent: "#7ba48d", swatch: ["#0a0a0a", "#131313", "#40403b", "#4e7364", "#7ba48d"] },
+    { name: "Driftwood", bg: "#0a0a0a", surface: "#131313", heading: "#aea082", link: "#8a8276", accent: "#716651", onAccent: "#f2efe8", band: "#474134", bandText: "#f2ece0", bandAccent: "#aea082", swatch: ["#0a0a0a", "#131313", "#474134", "#716651", "#aea082"] },
+    { name: "Olive & Charcoal", bg: "#0a0a0a", surface: "#131313", heading: "#9c965c", link: "#888277", accent: "#6e6a45", onAccent: "#f2efe8", band: "#413e39", bandText: "#ece6d5", bandAccent: "#9c965c", swatch: ["#0a0a0a", "#131313", "#413e39", "#6e6a45", "#9c965c"] },
+    { name: "Juniper & Sand", bg: "#0a0a0a", surface: "#131313", heading: "#6f998c", link: "#bdaa88", accent: "#546d66", onAccent: "#f2efe8", band: "#4e432c", bandText: "#efe9df", bandAccent: "#6f998c", swatch: ["#0a0a0a", "#131313", "#4e432c", "#546d66", "#6f998c"] }
   ];
   try { localStorage.removeItem("vlPaletteHidden"); } catch (e) {} // clear the old "hidden" setting
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -190,4 +193,56 @@
   document.body.classList.add("has-palette");
   var on = list.querySelector('[aria-pressed="true"]');
   if (on) list.scrollLeft = on.offsetLeft - 120;
+})();
+
+// YouTube videos: show the picture first, load the video only when clicked (faster pages)
+document.querySelectorAll(".yt[data-yt]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.yt + "?autoplay=1";
+    f.title = b.getAttribute("aria-label").replace("Play video: ", "");
+    f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    f.allowFullscreen = true;
+    b.replaceWith(f);
+  });
+});
+
+// Subtle motion: content fades up as it scrolls into view; photo bands drift slowly
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  var sel = "main .section .wrap > *, main .grid > *, main .squares > *, main .tracks--featured > li, main .skills > *, .photo-band__cap, .band .wrap > *, .venues .wrap > *";
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target;
+      el.classList.add("is-in");
+      io.unobserve(el);
+      setTimeout(function () { el.classList.remove("reveal", "is-in"); el.style.removeProperty("--d"); }, 1300); // hand back to normal hover effects
+    });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  var vh = window.innerHeight;
+  document.querySelectorAll(sel).forEach(function (el) {
+    if (el.matches(".grid, .squares, .tracks--featured, .skills") || el.querySelector(".grid, .squares, .tracks--featured, .skills")) return; // animate the items, not their container
+    if (el.getBoundingClientRect().top < vh) return; // already on screen: leave as is
+    var sib = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+    el.style.setProperty("--d", (Math.min(sib % 4, 3) * 0.08) + "s");
+    el.classList.add("reveal");
+    io.observe(el);
+  });
+  var bands = document.querySelectorAll(".photo-band img");
+  if (!bands.length) return;
+  var ticking = false;
+  function drift() {
+    ticking = false;
+    var h = window.innerHeight;
+    bands.forEach(function (img) {
+      var r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > h) return;
+      var t = (r.top + r.height / 2 - h / 2) / (h + r.height); // -0.5 .. 0.5
+      img.style.transform = "translate3d(0," + (t * -18).toFixed(2) + "%,0)";
+    });
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }, { passive: true });
+  window.addEventListener("resize", drift);
+  drift();
 })();

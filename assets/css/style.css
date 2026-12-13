@@ -8,8 +8,8 @@
   --line-3: #333333;
   --bg-rgb: 10, 10, 10;
   --on-accent: #f2efe8;
-  --accent: #595c47;
-  --accent-light: #9fa67d;
+  --accent: #696e49;
+  --accent-light: #a7b271;
   --accent-hover: color-mix(in srgb, var(--accent) 92%, #ffffff);
   --muted: #a6a6a6;
   --heading: var(--accent-light);
@@ -261,3 +261,69 @@ body.menu-open .palette-bar, body.lb-open .palette-bar { display: none; }
 /* pages without a photo header get a dark strip behind the header */
 .page-digital-business-card .site-header, .page-404 .site-header { background: #0a0a0a; }
 .menu .brand img, .site-footer .copy img { filter: var(--logo-filter, none); }
+
+/* ---------- home: heading row, venues, featured tracks ---------- */
+h1.tagline { margin: 0; font-family: var(--body); font-weight: 400; text-transform: none; letter-spacing: 0; line-height: 1.5; }
+.title-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 24px; margin-bottom: 28px; }
+.title-row h2 { font-size: clamp(26px, 3.2vw, 36px); color: var(--heading); }
+.venues--home .wrap { justify-content: flex-start; align-items: baseline; gap: 10px 32px; font-size: 16px; }
+.venues__label { font-family: var(--body); font-size: 12px; font-weight: 600; letter-spacing: 1.5px; color: var(--accent-light); }
+.tracks--featured { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); column-gap: 48px; }
+.tracks--featured li { border-bottom: 1px solid var(--line-2); }
+.tracks--featured .track { border-top: 0; padding: 14px 2px; }
+.track__cover { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
+.track__info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.track__info .track__t { flex: none; font-weight: 600; }
+.track__a { font-size: 13px; color: var(--muted); }
+.track { position: relative; transition: color 0.2s ease; }
+.track.is-playing::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: calc(var(--p, 0) * 100%); background: var(--accent-light); }
+
+/* ---------- full-width photo bands ---------- */
+.photo-band { position: relative; height: clamp(320px, 72vh, 760px); overflow: hidden; background: #000; }
+.photo-band img { position: absolute; left: 0; top: -12%; width: 100%; height: 124%; object-fit: cover; will-change: transform; }
+.photo-band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 10, 10, 0.55) 0%, rgba(10, 10, 10, 0) 22%, rgba(10, 10, 10, 0) 70%, rgba(10, 10, 10, 0.75) 100%); pointer-events: none; }
+.photo-band__cap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; max-width: var(--max); margin: 0 auto; padding: 0 var(--pad) 28px; }
+.photo-band__cap span { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #f2f2f2; }
+
+/* ---------- quote band over a photo, tinted with the palette's band colour ---------- */
+.band--photo { position: relative; overflow: hidden; border: 0; }
+.band__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.38; mix-blend-mode: luminosity; }
+.band--photo::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.55) 100%); pointer-events: none; }
+.band--photo .wrap { position: relative; z-index: 1; padding-top: clamp(96px, 12vw, 160px); padding-bottom: clamp(96px, 12vw, 160px); }
+
+/* ---------- YouTube: picture first, video loads on click ---------- */
+.yt { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #000; cursor: pointer; }
+.yt img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; transition: opacity 0.3s ease, transform 0.6s ease; }
+.yt:hover img { opacity: 1; transform: scale(1.03); }
+.yt__play { position: absolute; left: 50%; top: 50%; width: 64px; height: 44px; transform: translate(-50%, -50%); background: rgba(10, 10, 10, 0.75); border: 1px solid rgba(255, 255, 255, 0.5); transition: background 0.2s ease; }
+.yt__play::before { content: ""; position: absolute; left: 27px; top: 13px; border-left: 14px solid #fff; border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+.yt:hover .yt__play { background: var(--accent); border-color: var(--accent); }
+
+/* ---------- subtle motion ---------- */
+.btn, .link, .nav a, .socials a, .card { transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.35s ease, box-shadow 0.35s ease; }
+.card--link:hover, .album:hover, .gear-card:hover, .tr-card:hover, .video-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45); }
+.card img.photo, .tr-cover, .gear-card img, .album__head img { transition: transform 0.6s ease; }
+.card:hover img.photo, .tr-card:hover .tr-cover, .gear-card:hover img { transform: scale(1.03); }
+.card img.photo, .tr-cover { overflow: hidden; }
+@keyframes hero-in { from { transform: scale(1.07); } to { transform: scale(1); } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.hero__img { animation: hero-in 2.8s cubic-bezier(0.2, 0.6, 0.2, 1) both; }
+.hero__body > * { animation: rise-in 0.9s 0.25s ease both; }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.6, 0.2, 1); transition-delay: var(--d, 0s); }
+.reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hero__img, .hero__body > * { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .photo-band img { top: 0; height: 100%; transform: none !important; }
+  .card, .yt img, .card img.photo, .tr-cover, .gear-card img { transition: none; }
+  .card--link:hover, .album:hover, .gear-card:hover, .tr-card:hover, .video-card:hover { transform: none; }
+}
+
+/* photo grids and small cards: two per row on phones instead of one */
+.squares--small { --min: 200px; }
+@media (max-width: 560px) {
+  .squares--small, .grid--small { --min: 140px !important; gap: 8px !important; }
+  .grid--small .card { padding: 12px; }
+  .grid--small .tr-card h3 { font-size: 16px; }
+  .grid--small .tr-card .artist { font-size: 13px; }
+}
