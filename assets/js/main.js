@@ -109,23 +109,21 @@
 })();
 
 // Colour palette bar — shown to every visitor on every page. Each visitor's choice is remembered in their own browser.
-// "Close" only hides the bar on the current page.
 (function () {
   // bg = page, surface = cards, heading = section titles, link = links/labels, accent = buttons,
   // band = quote band, nav = current page in the top menu. Light palettes also set text colours.
   var P = [
     { name: "Current — Olive", reset: true, swatch: ["#121212", "#9aa36c", "#c3cb98"] },
-    { name: "Old Wix", bg: "#181818", surface: "#1e1e1e", heading: "#a9ad8a", link: "#a9ad8a", accent: "#7d8260", band: "#57554a", bandText: "#f2f2f2", bandAccent: "#d6d3c4" },
-    { name: "Black & Coral", bg: "#0a0a0a", surface: "#161616", heading: "#ffb4a2", link: "#7fd1c7", accent: "#ff7a59", band: "#ff7a59", bandText: "#0a0a0a" },
-    { name: "Black & Gold", bg: "#0a0a0a", surface: "#161616", heading: "#e8c36a", link: "#f2a6b3", accent: "#e8c36a", band: "#e8c36a", bandText: "#0a0a0a" },
-    { name: "Black & Mint", bg: "#0a0a0a", surface: "#161616", heading: "#9ff0c8", link: "#f6b3ff", accent: "#9ff0c8", band: "#6b2a8c", bandText: "#ffffff" },
-    { name: "Black & Mustard", bg: "#0a0a0a", surface: "#161616", heading: "#ffd166", link: "#9fe7e0", accent: "#ffd166", band: "#ef476f", bandText: "#ffffff" },
-    { name: "Black & Neon", bg: "#0a0a0a", surface: "#161616", heading: "#00e5ff", link: "#ff4fd8", accent: "#ff4fd8", band: "#00e5ff", bandText: "#0a0a0a" },
-    { name: "Black & Sunset", bg: "#0a0a0a", surface: "#161616", heading: "#ffb347", link: "#ff6f91", accent: "#ff6f91", band: "#ffb347", bandText: "#0a0a0a" },
-    { name: "Black & Ocean", bg: "#0a0a0a", surface: "#161616", heading: "#7ee8fa", link: "#ffd6a5", accent: "#7ee8fa", band: "#ffd6a5", bandText: "#0a0a0a" },
-    { name: "Black & Red", bg: "#0a0a0a", surface: "#161616", heading: "#ff5a5f", link: "#ffb3b5", accent: "#e63946", onAccent: "#ffffff", band: "#e63946", bandText: "#ffffff" },
-    { name: "Black & Electric Blue", bg: "#0a0a0a", surface: "#161616", heading: "#4d8bff", link: "#ffd166", accent: "#4d8bff", band: "#4d8bff", bandText: "#0a0a0a" },
-    { name: "Black & Lime", bg: "#0a0a0a", surface: "#161616", heading: "#c6ff3d", link: "#b8f2ff", accent: "#c6ff3d", band: "#c6ff3d", bandText: "#0a0a0a" }
+    { name: "Terracotta & Sage", bg: "#0a0a0a", surface: "#161616", heading: "#d9825b", link: "#a8b89a", accent: "#c8693f", band: "#c8693f", bandText: "#0a0a0a" },
+    { name: "Ochre & Clay", bg: "#0a0a0a", surface: "#161616", heading: "#d9a441", link: "#c9a089", accent: "#c99a3a", band: "#8a4b35", bandText: "#ffffff" },
+    { name: "Rust & Sand", bg: "#0a0a0a", surface: "#161616", heading: "#d0703f", link: "#d8c3a5", accent: "#b8562e", onAccent: "#ffffff", band: "#d8c3a5", bandText: "#0a0a0a" },
+    { name: "Cedar & Stone", bg: "#0a0a0a", surface: "#161616", heading: "#c98b6b", link: "#b5aea4", accent: "#a65e3c", onAccent: "#ffffff", band: "#3d2f27", bandText: "#efe3d3", bandAccent: "#c98b6b" },
+    { name: "Copper & Cream", bg: "#0a0a0a", surface: "#161616", heading: "#d08b5b", link: "#eadbc8", accent: "#b87333", band: "#eadbc8", bandText: "#0a0a0a" },
+    { name: "Umber & Gold", bg: "#0a0a0a", surface: "#161616", heading: "#c9a46a", link: "#b08d74", accent: "#c9a46a", band: "#5b3a29", bandText: "#ffffff" },
+    { name: "Desert", bg: "#0a0a0a", surface: "#161616", heading: "#e0b084", link: "#c98a68", accent: "#e0b084", band: "#c27c5a", bandText: "#0a0a0a" },
+    { name: "Brick & Linen", bg: "#0a0a0a", surface: "#161616", heading: "#d06a52", link: "#e6dccd", accent: "#a94a35", onAccent: "#ffffff", band: "#e6dccd", bandText: "#0a0a0a" },
+    { name: "Walnut & Amber", bg: "#0a0a0a", surface: "#161616", heading: "#e3a857", link: "#b8977c", accent: "#e3a857", band: "#4a3426", bandText: "#f2e6d6", bandAccent: "#e3a857" },
+    { name: "Clay & Charcoal", bg: "#0a0a0a", surface: "#161616", heading: "#cf9a7c", link: "#a89c91", accent: "#b9765a", band: "#2a2522", bandText: "#efe1d6", bandAccent: "#cf9a7c" }
   ];
   try { localStorage.removeItem("vlPaletteHidden"); } catch (e) {} // clear the old "hidden" setting
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -164,7 +162,7 @@
   bar.className = "palette-bar";
   bar.setAttribute("role", "toolbar");
   bar.setAttribute("aria-label", "Colour palettes");
-  bar.innerHTML = '<span class="palette-bar__title">Colour palettes</span><div class="palette-bar__list"></div><button class="palette-bar__btn" type="button" data-act="reset">Reset</button><button class="palette-bar__btn" type="button" data-act="close">Close</button>';
+  bar.innerHTML = '<span class="palette-bar__title">Colour palettes</span><div class="palette-bar__list"></div>';
   var list = bar.querySelector(".palette-bar__list");
   function mark(name) {
     list.querySelectorAll(".palette-bar__item").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.name === name ? "true" : "false"); });
@@ -184,11 +182,6 @@
     list.appendChild(b);
   });
   mark(chosen ? chosen.name : "Current — Olive");
-  bar.querySelector('[data-act="reset"]').addEventListener("click", function () { apply(P[0]); del("vlPalette"); mark(P[0].name); });
-  bar.querySelector('[data-act="close"]').addEventListener("click", function () {
-    bar.remove();
-    document.body.classList.remove("has-palette");
-  });
   document.body.prepend(bar);
   document.body.classList.add("has-palette");
   var on = list.querySelector('[aria-pressed="true"]');
