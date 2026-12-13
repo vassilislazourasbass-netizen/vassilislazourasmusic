@@ -1,12 +1,12 @@
 /* Vassilis Lazouras — site styles */
 :root {
-  --bg: #121212;
+  --bg: #0a0a0a;
   --surface: #151515;
   --surface-2: #1a1a1a;
   --line: #242424;
   --line-2: #2a2a2a;
   --line-3: #333333;
-  --bg-rgb: 18, 18, 18;
+  --bg-rgb: 10, 10, 10;
   --on-accent: #f2efe8;
   --accent: #595c47;
   --accent-light: #9fa67d;
@@ -259,5 +259,5 @@ body.menu-open .palette-bar, body.lb-open .palette-bar { display: none; }
 .menu .brand { color: var(--text); }
 .menu .brand__tag { color: var(--muted); }
 /* pages without a photo header get a dark strip behind the header */
-.page-digital-business-card .site-header, .page-404 .site-header { background: #121212; }
+.page-digital-business-card .site-header, .page-404 .site-header { background: #0a0a0a; }
 .menu .brand img, .site-footer .copy img { filter: var(--logo-filter, none); }
