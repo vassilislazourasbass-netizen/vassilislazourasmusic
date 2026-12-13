@@ -235,7 +235,7 @@ body.lb-open { overflow: hidden; }
 .dbc__card .btn { align-self: center; }
 .grid:has(> .album) { align-items: start; }
 
-/* ---------- palette preview bar (only shown with ?palette) ---------- */
+/* ---------- colour palette bar ---------- */
 .palette-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 70; height: 64px; display: flex; align-items: center; gap: 14px; padding: 0 16px; background: #0a0a0a; border-bottom: 1px solid #333; color: #f2f2f2; font-family: var(--body); font-size: 13px; }
 .palette-bar__title { font-weight: 600; white-space: nowrap; }
 .palette-bar__list { flex: 1; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: thin; padding: 6px 0; }
@@ -247,3 +247,4 @@ body.lb-open { overflow: hidden; }
 body.has-palette { padding-top: 64px; }
 body.has-palette .site-header { top: 64px; }
 @media (max-width: 760px) { .palette-bar__title, .palette-bar__info { display: none; } }
+body.menu-open .palette-bar, body.lb-open .palette-bar { display: none; }

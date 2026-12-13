@@ -108,8 +108,8 @@
   });
 })();
 
-// Palette preview bar — only for choosing colours. Open any page with ?palette to show it,
-// ?palette=off to hide it again. The choice is remembered in this browser only.
+// Colour palette bar — shown to every visitor. Each visitor's choice is remembered in their own browser.
+// "Close" hides the bar for that visitor (their colours stay); opening any page with ?palette brings it back.
 (function () {
   var P = [
     { name: "Current — Olive", bg: "#121212", accent: "#9aa36c", accentLight: "#c3cb98" },
@@ -128,8 +128,7 @@
   ];
   var q = new URLSearchParams(location.search).get("palette");
   try {
-    if (q === "off") { localStorage.removeItem("vlPaletteTool"); localStorage.removeItem("vlPalette"); }
-    else if (q !== null) localStorage.setItem("vlPaletteTool", "1");
+    if (q !== null) localStorage.removeItem("vlPaletteHidden");
   } catch (e) {}
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -156,7 +155,7 @@
   var saved = get("vlPalette");
   var chosen = P.filter(function (p) { return p.name === saved; })[0];
   if (chosen) apply(chosen);
-  if (get("vlPaletteTool") !== "1") return;
+  if (get("vlPaletteHidden") === "1") return;
 
   var bar = document.createElement("div");
   bar.className = "palette-bar";
@@ -185,8 +184,7 @@
     list.querySelectorAll(".palette-bar__item").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
   });
   bar.querySelector('[data-act="close"]').addEventListener("click", function () {
-    try { localStorage.removeItem("vlPaletteTool"); localStorage.removeItem("vlPalette"); } catch (e) {}
-    document.documentElement.removeAttribute("style");
+    set("vlPaletteHidden", "1");
     bar.remove();
     document.body.classList.remove("has-palette");
   });
