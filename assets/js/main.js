@@ -116,13 +116,16 @@
   var P = [
     { name: "Current — Olive", reset: true, swatch: ["#121212", "#9aa36c", "#c3cb98"] },
     { name: "Old Wix", bg: "#181818", surface: "#1e1e1e", heading: "#a9ad8a", link: "#a9ad8a", accent: "#7d8260", band: "#57554a", bandText: "#f2f2f2", bandAccent: "#d6d3c4" },
-    { name: "Navy & Coral", bg: "#0f1a2e", surface: "#172540", heading: "#ffb4a2", link: "#7fd1c7", accent: "#ff7a59", band: "#ff7a59", bandText: "#0f1a2e" },
-    { name: "Wine & Gold", bg: "#2a0f17", surface: "#3a1621", heading: "#e8c36a", link: "#f2a6b3", accent: "#e8c36a", band: "#e8c36a", bandText: "#2a0f17" },
-    { name: "Plum & Mint", bg: "#241532", surface: "#301d42", heading: "#9ff0c8", link: "#f6b3ff", accent: "#9ff0c8", band: "#9ff0c8", bandText: "#241532" },
-    { name: "Teal & Mustard", bg: "#0d2b2e", surface: "#13393d", heading: "#ffd166", link: "#9fe7e0", accent: "#ffd166", band: "#ef476f", bandText: "#ffffff" },
-    { name: "Midnight & Neon", bg: "#0b0d21", surface: "#14173a", heading: "#00e5ff", link: "#ff4fd8", accent: "#ff4fd8", band: "#00e5ff", bandText: "#0b0d21" },
-    { name: "Sunset", bg: "#1f1023", surface: "#2c1631", heading: "#ffb347", link: "#ff6f91", accent: "#ff6f91", band: "#ffb347", bandText: "#1f1023" },
-    { name: "Ocean", bg: "#08263a", surface: "#0e3550", heading: "#7ee8fa", link: "#ffd6a5", accent: "#7ee8fa", band: "#ffd6a5", bandText: "#08263a" }
+    { name: "Black & Coral", bg: "#0a0a0a", surface: "#161616", heading: "#ffb4a2", link: "#7fd1c7", accent: "#ff7a59", band: "#ff7a59", bandText: "#0a0a0a" },
+    { name: "Black & Gold", bg: "#0a0a0a", surface: "#161616", heading: "#e8c36a", link: "#f2a6b3", accent: "#e8c36a", band: "#e8c36a", bandText: "#0a0a0a" },
+    { name: "Black & Mint", bg: "#0a0a0a", surface: "#161616", heading: "#9ff0c8", link: "#f6b3ff", accent: "#9ff0c8", band: "#6b2a8c", bandText: "#ffffff" },
+    { name: "Black & Mustard", bg: "#0a0a0a", surface: "#161616", heading: "#ffd166", link: "#9fe7e0", accent: "#ffd166", band: "#ef476f", bandText: "#ffffff" },
+    { name: "Black & Neon", bg: "#0a0a0a", surface: "#161616", heading: "#00e5ff", link: "#ff4fd8", accent: "#ff4fd8", band: "#00e5ff", bandText: "#0a0a0a" },
+    { name: "Black & Sunset", bg: "#0a0a0a", surface: "#161616", heading: "#ffb347", link: "#ff6f91", accent: "#ff6f91", band: "#ffb347", bandText: "#0a0a0a" },
+    { name: "Black & Ocean", bg: "#0a0a0a", surface: "#161616", heading: "#7ee8fa", link: "#ffd6a5", accent: "#7ee8fa", band: "#ffd6a5", bandText: "#0a0a0a" },
+    { name: "Black & Red", bg: "#0a0a0a", surface: "#161616", heading: "#ff5a5f", link: "#ffb3b5", accent: "#e63946", onAccent: "#ffffff", band: "#e63946", bandText: "#ffffff" },
+    { name: "Black & Electric Blue", bg: "#0a0a0a", surface: "#161616", heading: "#4d8bff", link: "#ffd166", accent: "#4d8bff", band: "#4d8bff", bandText: "#0a0a0a" },
+    { name: "Black & Lime", bg: "#0a0a0a", surface: "#161616", heading: "#c6ff3d", link: "#b8f2ff", accent: "#c6ff3d", band: "#c6ff3d", bandText: "#0a0a0a" }
   ];
   try { localStorage.removeItem("vlPaletteHidden"); } catch (e) {} // clear the old "hidden" setting
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
