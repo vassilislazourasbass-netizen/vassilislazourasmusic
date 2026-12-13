@@ -207,3 +207,22 @@ document.querySelectorAll(".slide-prev, .slide-next").forEach(function (b) {
   }
   set(); window.addEventListener("resize", set);
 })();
+
+// Entrance animations: each group plays once when it scrolls into view
+(function () {
+  var els = document.querySelectorAll('[style*="animation:motion-"]');
+  if (!els.length) return;
+  var groups = {};
+  els.forEach(function (el) {
+    var k = el.style.getPropertyValue("--mo").trim() || Math.random();
+    (groups[k] = groups[k] || []).push(el); el._mo = k;
+  });
+  function play(k) { (groups[k] || []).forEach(function (e) { e.style.animationPlayState = "running"; }); delete groups[k]; }
+  if (!("IntersectionObserver" in window)) { Object.keys(groups).forEach(play); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting && en.target.offsetParent !== null) { io.unobserve(en.target); if (groups[en.target._mo]) play(en.target._mo); }
+    });
+  }, { threshold: 0, rootMargin: "0px 0px -10% 0px" });
+  els.forEach(function (el) { io.observe(el); });
+})();
