@@ -193,3 +193,17 @@ document.querySelectorAll(".slide-prev, .slide-next").forEach(function (b) {
   function set() { d.style.setProperty("--gb", (g.offsetTop + g.offsetHeight) + "px"); }
   set(); window.addEventListener("resize", set); window.addEventListener("load", set);
 })();
+
+// My Gear: pedal grid adds/removes columns with the window width; what's below follows
+(function () {
+  var g = document.querySelector(".d .pedals");
+  if (!g) return;
+  var d = g.closest(".d"), n = g.children.length;
+  function set() {
+    var W = g.clientWidth, cols = Math.max(1, Math.round((W - 200) / 248));
+    g.style.setProperty("--cols", cols);
+    var rows = Math.ceil(n / cols), cell = (W - 200) / cols;
+    d.style.setProperty("--gs", Math.max(rows * (cell + 81) - 987, -191) + "px");
+  }
+  set(); window.addEventListener("resize", set);
+})();
