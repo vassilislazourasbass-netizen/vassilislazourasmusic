@@ -182,3 +182,53 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 .site-footer .kofi { color: var(--accent-light); font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .squares img { transition: none; } }
+
+/* ---------- discography & audio ---------- */
+.album { gap: 16px; }
+.album__head { display: flex; gap: 18px; align-items: center; }
+.album__head img { width: 116px; height: 116px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }
+.album__meta { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.tracks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.track { width: 100%; display: flex; align-items: center; gap: 14px; background: none; border: 0; border-top: 1px solid var(--line-2); color: var(--text); padding: 11px 2px; cursor: pointer; text-align: left; font-size: 15px; }
+.track:hover { color: var(--accent-light); }
+.track__icon { position: relative; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line-3); flex-shrink: 0; }
+.track__icon::before { content: ""; position: absolute; left: 11px; top: 9px; border-left: 9px solid currentColor; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.track.is-playing .track__icon { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.track.is-playing .track__icon::before { left: 10px; top: 10px; width: 10px; height: 10px; border: 0; border-left: 3px solid currentColor; border-right: 3px solid currentColor; box-sizing: border-box; }
+.track.is-playing .track__t { color: var(--accent-light); }
+.track__n { width: 18px; color: var(--muted); font-size: 13px; }
+.track__t { flex: 1; min-width: 0; }
+.track__d { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+/* ---------- covers, gear, pricing extras ---------- */
+.tr-cover { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px; margin-bottom: 6px; }
+.gear-card { padding: 16px; gap: 6px; }
+.gear-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; background: #000; border-radius: 8px; margin-bottom: 6px; }
+.gear-card strong { font-size: 15px; font-weight: 600; }
+.subhead { font-size: 20px; margin: 0 0 14px; color: var(--text); }
+.grid + .subhead { margin-top: 36px; }
+.note-small { margin-top: 18px; color: var(--muted); font-size: 14px; }
+.pay { margin-top: 28px; display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: var(--muted); }
+.pay img { max-width: 420px; width: 100%; border-radius: 6px; background: #fff; }
+.promo { width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; background: #000; }
+
+/* ---------- lightbox ---------- */
+.squares a[data-lightbox] { cursor: zoom-in; }
+.lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.94); display: flex; align-items: center; justify-content: center; }
+.lightbox[hidden] { display: none; }
+.lightbox img { max-width: 92vw; max-height: 86vh; object-fit: contain; }
+.lightbox button { position: absolute; background: rgba(18, 18, 18, 0.7); color: #fff; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 0; padding: 11px 16px; font-size: 15px; font-weight: 600; cursor: pointer; }
+.lightbox .lb-close { top: 18px; right: 18px; }
+.lightbox .lb-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+.lightbox .lb-next { right: 18px; top: 50%; transform: translateY(-50%); }
+body.lb-open { overflow: hidden; }
+
+/* ---------- digital business card ---------- */
+.dbc { padding-top: 140px; }
+.dbc__card { max-width: 520px; margin: 0 auto; align-items: center; text-align: center; padding: 36px 28px; gap: 10px; }
+.dbc__photo { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 6px; }
+.dbc__rows { width: 100%; display: flex; flex-direction: column; margin: 12px 0 10px; }
+.dbc__rows a { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line-2); font-size: 15px; text-align: right; word-break: break-word; }
+.dbc__rows span { color: var(--muted); text-align: left; }
+.dbc__card .btn { align-self: center; }
+.grid:has(> .album) { align-items: start; }
