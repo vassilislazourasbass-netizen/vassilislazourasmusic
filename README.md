@@ -1,12 +1,8 @@
 # vassilislazourasmusic.com
 
-Website of Vassilis Lazouras — London-based bass player and music tutor.
+Static copy of the original Wix site, laid out the same on desktop and phone.
 
-Plain HTML and CSS, no build step. Each page is a folder with an `index.html`, so the old addresses (`/about`, `/teaching`, `/recording-services`…) keep working.
-
-- `assets/css/style.css` — all styles
-- `assets/js/main.js` — phone/tablet menu, and the forms (they open the visitor's email app addressed to info@vassilislazourasmusic.com)
-- `assets/img/` — photos and logo
-- `assets/transcriptions/` — transcription PDFs
-
-Hosted on DigitalOcean App Platform as a static site, deployed automatically on every push to `main`.
+- Each page folder (`about/`, `music/`, …) holds its `index.html`, so the old addresses keep working.
+- `assets/w/` – photos, `assets/audio/` + `assets/img/covers/` – music players, `assets/video/` – teaching promo.
+- `_files/ugd/` – PDFs (transcriptions, CV) and the contact card, at the same addresses as on Wix.
+- `assets/css/site.css`, `assets/js/site.js` – phone menu, music players, gallery, video, forms (open the visitor's email app).
