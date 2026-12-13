@@ -118,16 +118,16 @@
     { name: "Salt & Coffee", bg: "#22231a", surface: "#2e2f23", text: "#f1ebe4", muted: "#aca794", soft: "#d8d2c8", heading: "#f1ebe4", link: "#a29d86", accent: "#734e30", onAccent: "#f1ebe4", band: "#464831", bandText: "#f1ebe4", bandAccent: "#c9c4ae", swatch: ["#22231a", "#2e2f23", "#464831", "#87826e", "#734e30", "#f1ebe4"] },
     { name: "Tangerine", bg: "#292c33", surface: "#313e35", heading: "#fe9b33", link: "#e86726", accent: "#e86726", onAccent: "#1a1c20", band: "#b14b34", bandText: "#ffffff", bandAccent: "#ffd9b0", swatch: ["#292c33", "#313e35", "#b14b34", "#e86726", "#fe9b33"] },
     { name: "Sunburst Bass", bg: "#0a0a0a", surface: "#1c2428", heading: "#e8a04a", link: "#cee0f0", accent: "#e37300", onAccent: "#0a0a0a", band: "#5d2202", bandText: "#f3e6d6", bandAccent: "#e8a04a", swatch: ["#0a0a0a", "#28363c", "#5d2202", "#a05f23", "#e37300", "#cee0f0"] },
-    { name: "Terracotta & Sage", bg: "#0a0a0a", surface: "#161616", heading: "#d9825b", link: "#a8b89a", accent: "#c8693f", band: "#c8693f", bandText: "#0a0a0a" },
-    { name: "Ochre & Clay", bg: "#0a0a0a", surface: "#161616", heading: "#d9a441", link: "#c9a089", accent: "#c99a3a", band: "#8a4b35", bandText: "#ffffff" },
-    { name: "Rust & Sand", bg: "#0a0a0a", surface: "#161616", heading: "#d0703f", link: "#d8c3a5", accent: "#b8562e", onAccent: "#ffffff", band: "#d8c3a5", bandText: "#0a0a0a" },
-    { name: "Cedar & Stone", bg: "#0a0a0a", surface: "#161616", heading: "#c98b6b", link: "#b5aea4", accent: "#a65e3c", onAccent: "#ffffff", band: "#3d2f27", bandText: "#efe3d3", bandAccent: "#c98b6b" },
-    { name: "Copper & Cream", bg: "#0a0a0a", surface: "#161616", heading: "#d08b5b", link: "#eadbc8", accent: "#b87333", band: "#eadbc8", bandText: "#0a0a0a" },
-    { name: "Umber & Gold", bg: "#0a0a0a", surface: "#161616", heading: "#c9a46a", link: "#b08d74", accent: "#c9a46a", band: "#5b3a29", bandText: "#ffffff" },
-    { name: "Desert", bg: "#0a0a0a", surface: "#161616", heading: "#e0b084", link: "#c98a68", accent: "#e0b084", band: "#c27c5a", bandText: "#0a0a0a" },
-    { name: "Brick & Linen", bg: "#0a0a0a", surface: "#161616", heading: "#d06a52", link: "#e6dccd", accent: "#a94a35", onAccent: "#ffffff", band: "#e6dccd", bandText: "#0a0a0a" },
-    { name: "Walnut & Amber", bg: "#0a0a0a", surface: "#161616", heading: "#e3a857", link: "#b8977c", accent: "#e3a857", band: "#4a3426", bandText: "#f2e6d6", bandAccent: "#e3a857" },
-    { name: "Clay & Charcoal", bg: "#0a0a0a", surface: "#161616", heading: "#cf9a7c", link: "#a89c91", accent: "#b9765a", band: "#2a2522", bandText: "#efe1d6", bandAccent: "#cf9a7c" }
+    { name: "Moss & Stone", bg: "#0a0a0a", surface: "#161616", heading: "#a9b77e", link: "#c4bfb2", accent: "#8a9a58", onAccent: "#0a0a0a", band: "#3b4430", bandText: "#ece7da", bandAccent: "#a9b77e" },
+    { name: "Sage & Linen", bg: "#0a0a0a", surface: "#161616", heading: "#b7c4a8", link: "#e6dfd0", accent: "#9caf88", band: "#e6dfd0", bandText: "#0a0a0a" },
+    { name: "Forest & Cream", bg: "#0a0a0a", surface: "#161616", heading: "#d9d0b8", link: "#9cb898", accent: "#5f7f5a", onAccent: "#ffffff", band: "#2f4030", bandText: "#efe8d6", bandAccent: "#c9d6b0" },
+    { name: "Slate & Bone", bg: "#0a0a0a", surface: "#161616", heading: "#c9c3b6", link: "#9aa5ad", accent: "#8a98a2", onAccent: "#0a0a0a", band: "#2c3338", bandText: "#e9e4d8", bandAccent: "#c9c3b6" },
+    { name: "Coffee & Cream", bg: "#0a0a0a", surface: "#161616", heading: "#d8c6ad", link: "#b09e88", accent: "#8a6a4f", onAccent: "#ffffff", band: "#3a2c22", bandText: "#efe3d1", bandAccent: "#d8c6ad" },
+    { name: "Lichen", bg: "#0a0a0a", surface: "#161616", heading: "#c8c58f", link: "#aeac94", accent: "#b3b06b", band: "#4a4a33", bandText: "#f1eedf", bandAccent: "#c8c58f" },
+    { name: "Pine & Smoke", bg: "#0a0a0a", surface: "#161616", heading: "#9fbfae", link: "#b6b8b2", accent: "#4f7a68", onAccent: "#ffffff", band: "#b6b8b2", bandText: "#0a0a0a" },
+    { name: "Driftwood", bg: "#0a0a0a", surface: "#161616", heading: "#cbbfa8", link: "#a39b8f", accent: "#a89a80", band: "#57503f", bandText: "#f2ece0", bandAccent: "#cbbfa8" },
+    { name: "Olive & Charcoal", bg: "#0a0a0a", surface: "#161616", heading: "#b5b07a", link: "#a39f94", accent: "#8c8650", onAccent: "#0a0a0a", band: "#2a2925", bandText: "#ece6d5", bandAccent: "#b5b07a" },
+    { name: "Juniper & Sand", bg: "#0a0a0a", surface: "#161616", heading: "#8fb3a8", link: "#d8ccb4", accent: "#6e9488", onAccent: "#0a0a0a", band: "#d8ccb4", bandText: "#0a0a0a" }
   ];
   try { localStorage.removeItem("vlPaletteHidden"); } catch (e) {} // clear the old "hidden" setting
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
