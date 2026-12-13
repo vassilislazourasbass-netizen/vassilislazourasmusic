@@ -114,6 +114,9 @@
   // band = quote band, nav = current page in the top menu. Light palettes also set text colours.
   var P = [
     { name: "Current — Olive", reset: true, swatch: ["#121212", "#9aa36c", "#c3cb98"] },
+    { name: "Charcoal & Cream", bg: "#0f0e0b", surface: "#23211a", text: "#f1eedf", muted: "#aaa592", soft: "#d9d5c4", heading: "#f1eedf", link: "#a59d82", accent: "#7a735a", onAccent: "#ffffff", band: "#3a372b", bandText: "#f1eedf", bandAccent: "#b8b096", swatch: ["#0f0e0b", "#23211a", "#3a372b", "#7a735a", "#f1eedf"] },
+    { name: "Salt & Coffee", bg: "#22231a", surface: "#2e2f23", text: "#f1ebe4", muted: "#aca794", soft: "#d8d2c8", heading: "#f1ebe4", link: "#a29d86", accent: "#734e30", onAccent: "#f1ebe4", band: "#464831", bandText: "#f1ebe4", bandAccent: "#c9c4ae", swatch: ["#22231a", "#2e2f23", "#464831", "#87826e", "#734e30", "#f1ebe4"] },
+    { name: "Tangerine", bg: "#292c33", surface: "#313e35", heading: "#fe9b33", link: "#e86726", accent: "#e86726", onAccent: "#1a1c20", band: "#b14b34", bandText: "#ffffff", bandAccent: "#ffd9b0", swatch: ["#292c33", "#313e35", "#b14b34", "#e86726", "#fe9b33"] },
     { name: "Terracotta & Sage", bg: "#0a0a0a", surface: "#161616", heading: "#d9825b", link: "#a8b89a", accent: "#c8693f", band: "#c8693f", bandText: "#0a0a0a" },
     { name: "Ochre & Clay", bg: "#0a0a0a", surface: "#161616", heading: "#d9a441", link: "#c9a089", accent: "#c99a3a", band: "#8a4b35", bandText: "#ffffff" },
     { name: "Rust & Sand", bg: "#0a0a0a", surface: "#161616", heading: "#d0703f", link: "#d8c3a5", accent: "#b8562e", onAccent: "#ffffff", band: "#d8c3a5", bandText: "#0a0a0a" },
