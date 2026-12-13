@@ -108,8 +108,8 @@
   });
 })();
 
-// Colour palette bar — shown to every visitor. Each visitor's choice is remembered in their own browser.
-// "Close" hides the bar for that visitor (their colours stay); opening any page with ?palette brings it back.
+// Colour palette bar — shown to every visitor on every page. Each visitor's choice is remembered in their own browser.
+// "Close" only hides the bar on the current page.
 (function () {
   // bg = page, surface = cards, heading = section titles, link = links/labels, accent = buttons,
   // band = quote band, nav = current page in the top menu. Light palettes also set text colours.
@@ -124,8 +124,7 @@
     { name: "Sunset", bg: "#1f1023", surface: "#2c1631", heading: "#ffb347", link: "#ff6f91", accent: "#ff6f91", band: "#ffb347", bandText: "#1f1023" },
     { name: "Ocean", bg: "#08263a", surface: "#0e3550", heading: "#7ee8fa", link: "#ffd6a5", accent: "#7ee8fa", band: "#ffd6a5", bandText: "#08263a" }
   ];
-  var q = new URLSearchParams(location.search).get("palette");
-  try { if (q !== null) localStorage.removeItem("vlPaletteHidden"); } catch (e) {}
+  try { localStorage.removeItem("vlPaletteHidden"); } catch (e) {} // clear the old "hidden" setting
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function del(k) { try { localStorage.removeItem(k); } catch (e) {} }
@@ -157,7 +156,6 @@
   var saved = get("vlPalette");
   var chosen = P.filter(function (p) { return p.name === saved; })[0];
   if (chosen) apply(chosen); else if (saved) del("vlPalette");
-  if (get("vlPaletteHidden") === "1") return;
 
   var bar = document.createElement("div");
   bar.className = "palette-bar";
@@ -185,7 +183,6 @@
   mark(chosen ? chosen.name : "Current — Olive");
   bar.querySelector('[data-act="reset"]').addEventListener("click", function () { apply(P[0]); del("vlPalette"); mark(P[0].name); });
   bar.querySelector('[data-act="close"]').addEventListener("click", function () {
-    set("vlPaletteHidden", "1");
     bar.remove();
     document.body.classList.remove("has-palette");
   });
